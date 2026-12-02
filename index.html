@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Crama Rusen | Vinuri din Vrancea</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f3f0e7;
+    color: #263a2d;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #243b2e;
+    color: #f7f1df;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #d7cba9;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.container {
+    max-width: 720px;
+    margin: 30px auto;
+    padding: 0 18px;
+}
+
+.hero {
+    background: #e6e1d3;
+    padding: 30px 24px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.tag {
+    color: #927b45;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin: 15px 0;
+    font-weight: normal;
+}
+
+.subtitle {
+    color: #657365;
+    line-height: 1.6;
+}
+
+.section {
+    background: #fffdf7;
+    margin-top: 18px;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+    border-bottom: 1px solid #ded8c8;
+    padding-bottom: 12px;
+    margin-top: 0;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eeeae0;
+    font-size: 14px;
+}
+
+.row span:first-child {
+    color: #77796e;
+}
+
+.row strong {
+    text-align: right;
+}
+
+.description {
+    line-height: 1.8;
+    color: #5d675e;
+    font-size: 15px;
+}
+
+footer {
+    background: #243b2e;
+    color: #e8dfc9;
+    text-align: center;
+    padding: 30px;
+    margin-top: 30px;
+    font-family: Georgia, serif;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CRAMA RUSEN</div>
+    <p>TRADITIE · PASIUNE · GUST</p>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="tag">Informatii despre produs</div>
+        <h1 id="numeVin">Muscat Ottonel</h1>
+        <div class="subtitle">
+            Un vin din podgoriile Vrancei
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Identitatea produsului</h2>
+
+        <div class="row"><span>Producator</span><strong id="producator"></strong></div>
+        <div class="row"><span>Origine</span><strong id="origine"></strong></div>
+        <div class="row"><span>Tip vin</span><strong id="tip"></strong></div>
+        <div class="row"><span>Recolta</span><strong id="recolta"></strong></div>
+        <div class="row"><span>Alcool</span><strong id="alcool"></strong></div>
+        <div class="row"><span>Lot</span><strong id="lot"></strong></div>
+        <div class="row"><span>Ambalaj</span><strong id="ambalaj"></strong></div>
+    </section>
+
+    <section class="section">
+        <h2>Despre acest vin</h2>
+        <p class="description" id="descriere"></p>
+    </section>
+
+    <section class="section">
+        <h2>Ingrediente si informatii nutritionale</h2>
+        <p class="description">
+            <strong>Ingrediente:</strong><br>
+            <span id="ingrediente"></span>
+        </p>
+
+        <div id="nutritie"></div>
+    </section>
+
+    <section class="section">
+        <h2>Recomandari</h2>
+        <div class="row"><span>Temperatura de servire</span><strong id="temperatura"></strong></div>
+        <div class="row"><span>Asocieri culinare</span><strong id="asocieri"></strong></div>
+    </section>
+
+</main>
+
+<footer>
+    CRAMA RUSEN
+    <div style="font-size:11px; margin-top:10px;">
+        VIN DIN VRANCEA
+    </div>
+</footer>
+
+<script>
+
+// ===================================
+// DATELE PRODUSULUI - MODIFICA AICI
+// ===================================
+
+const produs = {
+
+    nume: "Muscat Ottonel",
+
+    producator: "Crama Rusen",
+
+    origine: "Vrancea, Romania",
+
+    tip: "Vin alb",
+
+    recolta: "2026",
+
+    alcool: "13% vol.",
+
+    lot: "001",
+
+    ambalaj: "Bag-in-Box 5 L",
+
+    descriere: "Completeaza aici descrierea vinului tau, aromele si caracteristicile sale.",
+
+    ingrediente: "Completeaza lista reala de ingrediente.",
+
+    nutritie: [
+        ["Valoare energetica", "Completeaza"],
+        ["Grasimi", "Completeaza"],
+        ["Carbohidrati", "Completeaza"],
+        ["din care zaharuri", "Completeaza"],
+        ["Proteine", "Completeaza"],
+        ["Sare", "Completeaza"]
+    ],
+
+    temperatura: "Completeaza",
+
+    asocieri: "Completeaza"
+
+};
+
+// ===================================
+// NU MODIFICA CODUL DE MAI JOS
+// ===================================
+
+function afiseaza(id, valoare) {
+    document.getElementById(id).textContent = valoare;
+}
+
+afiseaza("numeVin", produs.nume);
+afiseaza("producator", produs.producator);
+afiseaza("origine", produs.origine);
+afiseaza("tip", produs.tip);
+afiseaza("recolta", produs.recolta);
+afiseaza("alcool", produs.alcool);
+afiseaza("lot", produs.lot);
+afiseaza("ambalaj", produs.ambalaj);
+afiseaza("descriere", produs.descriere);
+afiseaza("ingrediente", produs.ingrediente);
+afiseaza("temperatura", produs.temperatura);
+afiseaza("asocieri", produs.asocieri);
+
+document.getElementById("nutritie").innerHTML =
+    produs.nutritie.map(item =>
+        `<div class="row"><span>${item[0]}</span><strong>${item[1]}</strong></div>`
+    ).join("");
+
+</script>
+
+</body>
+</html>
